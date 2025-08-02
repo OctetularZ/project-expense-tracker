@@ -1,6 +1,6 @@
 import React, { FormEvent, useRef, useState } from "react"
 import { FieldValues, useForm } from "react-hook-form"
-import { z } from "zod"
+import { any, z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 const schema = z.object({
@@ -10,7 +10,9 @@ const schema = z.object({
   amount: z
     .number({ invalid_type_error: "Amount is required." })
     .min(0, { message: "There must be at least one." }),
-  category: z.string(),
+  category: z
+    .string({ invalid_type_error: "Category is required" }) // Use z.enum([]) for array of options
+    .min(1, { message: "Category is required." }),
 })
 
 // Same thing as defining an interface just underneath this
@@ -57,6 +59,7 @@ const ExpenseForm = ({ items, onSubmit }: Props) => {
           {...register("amount", { valueAsNumber: true })}
           id="Amount"
           type="number"
+          step="any"
           className="form-control"
         />
         {errors.amount && (
@@ -69,7 +72,7 @@ const ExpenseForm = ({ items, onSubmit }: Props) => {
           Category
         </label>
         <select {...register("category")} id="category" className="form-select">
-          <option value="">Select a Category</option>
+          <option value=""></option>
           <option value="Groceries">Groceries</option>
           <option value="Utilities">Utilities</option>
           <option value="Entertainment">Entertainment</option>
@@ -79,7 +82,7 @@ const ExpenseForm = ({ items, onSubmit }: Props) => {
         )}
       </div>
 
-      <button disabled={!isValid} type="submit" className="btn btn-primary">
+      <button type="submit" className="btn btn-primary">
         Submit
       </button>
     </form>

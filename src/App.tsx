@@ -25,6 +25,7 @@ const App = () => {
     <div>
       <ExpenseForm onSubmit={handleAddItem} items={items} />
       <br />
+      <br />
       <ExpenseTable onDelete={handleDeleteItem} items={items} />
     </div>
   )
