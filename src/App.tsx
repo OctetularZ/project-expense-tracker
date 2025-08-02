@@ -1,32 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import './App.css'
+import React, { useState } from "react"
+import ExpenseForm from "./components/ExpenseForm"
+import ExpenseTable from "./components/ExpenseTable"
 
-function App() {
-  const [count, setCount] = useState(0)
+interface ExpenseItem {
+  description: string
+  amount: number
+  category: string
+}
+
+const App = () => {
+  const [items, setItems] = useState<ExpenseItem[]>([])
+
+  const handleAddItem = (item: any) => {
+    setItems([...items, item])
+  }
+
+  const handleDeleteItem = (item: any) => {
+    const index = items.indexOf(item)
+    console.log(item)
+    setItems(items.filter((_, i) => i !== index))
+  }
 
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <div>
+      <ExpenseForm onSubmit={handleAddItem} items={items} />
+      <br />
+      <ExpenseTable onDelete={handleDeleteItem} items={items} />
     </div>
   )
 }
